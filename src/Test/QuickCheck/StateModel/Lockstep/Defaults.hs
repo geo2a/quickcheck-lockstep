@@ -100,7 +100,7 @@ postcondition :: forall m state a.
   -> LockstepAction state a
   -> LookUp
   -> a
-  -> PostconditionM m Bool
+  -> PostconditionM Bool
 postcondition = postconditionWith True
 
 -- | Like 'postcondition', but with configurable verbosity.
@@ -115,7 +115,7 @@ postconditionWith :: forall m state a.
   -> LockstepAction state a
   -> LookUp
   -> a
-  -> PostconditionM m Bool
+  -> PostconditionM Bool
 postconditionWith verbose (before, _after) action _lookUp a =
     case checkResponse (Proxy @m) before action a of
       Right s

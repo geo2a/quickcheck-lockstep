@@ -70,10 +70,10 @@ instance (forall x. Eq (op x a)) => Eq (GVar op a) where
             Nothing   -> False
             Just Refl -> (x, op) == (x', op')
 
-instance HasVariables (GVar op f) where
+instance (forall x. Show x) => HasVariables (GVar op f) where
   getAllVariables (GVar v _) = getAllVariables v
 
-instance HasVariables (AnyGVar op) where
+instance (forall x. Show x) => HasVariables (AnyGVar op) where
   getAllVariables (SomeGVar v) = getAllVariables v
 
 {-------------------------------------------------------------------------------
